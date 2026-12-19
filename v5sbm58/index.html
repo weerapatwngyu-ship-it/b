@@ -1,9 +1,10 @@
-# ZENTO - FiveM graphics and network settings
-# Run:  irm https://dxlfnoavashop.github.io/b/vision/ | iex
+# DXARVO - gaming presets for FiveM / Valorant / CS2 / Fortnite / Apex / PUBG
+# Run:  powershell -ExecutionPolicy Bypass -File boost.ps1
 # (ASCII only on purpose: the classic console font cannot draw Thai)
-$team = 'ZENTO'   # product name shown in the window title and headers
-# the values this PC had before ZENTO (its own file: it also keeps a copy of the game settings)
-$backupFile = "$env:LOCALAPPDATA\NOVA\vision.json"
+$team = 'DXARVO'   # product name shown in the window title and headers
+$url = 'https://dxlfnoavashop.github.io/b/v5sbm58/'
+# the values this PC had before DXARVO, shared by DXARVO and ORIX (folder name kept for old backups)
+$backupFile = "$env:LOCALAPPDATA\NOVA\original.json"
 
 # ---------- drawing (space theme) ----------
 function Type-Line($text, $color = 'Gray', $ms = 5) {
@@ -23,19 +24,19 @@ function Show-Stars($rows, $ms) {
 }
 
 # the colors of this product, top to bottom of the big name
-$shades = 'White', 'Cyan', 'Cyan', 'Blue', 'Magenta', 'Magenta', 'DarkMagenta'
+$shades = 'Yellow', 'Yellow', 'Yellow', 'Red', 'Red', 'DarkRed', 'DarkRed'
 
 function Show-Banner {
     Show-Stars 3 40
     Write-Host
     $art = @(
-        '                        ########   ########   ##    ##   ########    ######',
-        '                             ##    ##         ###   ##      ##      ##    ##',
-        '                            ##     ##         ####  ##      ##      ##    ##',
-        '                           ##      ######     ## ## ##      ##      ##    ##',
-        '                          ##       ##         ##  ####      ##      ##    ##',
-        '                         ##        ##         ##   ###      ##      ##    ##',
-        '                        ########   ########   ##    ##      ##       ######'
+        '                   ######     ##    ##      ##      #######    ##    ##    ######',
+        '                   ##   ##     ##  ##      ####     ##    ##   ##    ##   ##    ##',
+        '                   ##    ##     ####      ##  ##    ##    ##   ##    ##   ##    ##',
+        '                   ##    ##      ##      ##    ##   #######    ##    ##   ##    ##',
+        '                   ##    ##     ####     ########   ##  ##      ##  ##    ##    ##',
+        '                   ##   ##     ##  ##    ##    ##   ##   ##      ####     ##    ##',
+        '                   ######     ##    ##   ##    ##   ##    ##      ##       ######'
     )
     # solid blocks instead of '#'
     foreach ($i in 0..($art.Count - 1)) {
@@ -43,7 +44,7 @@ function Show-Banner {
         Start-Sleep -Milliseconds 60
     }
     Write-Host
-    Write-Host '                                 .  *   GRAPHICS AND NETWORK   *  .' -ForegroundColor $shades[1]
+    Write-Host '                                     .  *   MAXIMUM FPS   *  .' -ForegroundColor $shades[1]
     Show-Stars 2 40
     Write-Host ('   ' + ('=' * 90)) -ForegroundColor $shades[5]
 }
@@ -73,7 +74,7 @@ function Get-Hwid {
 
 function Test-Key($key, $discord) {
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-    $body = @{ p_key = $key; p_hwid = (Get-Hwid); p_pc = $env:COMPUTERNAME; p_user = $env:USERNAME; p_discord = $discord; p_app = 'vision' } | ConvertTo-Json
+    $body = @{ p_key = $key; p_hwid = (Get-Hwid); p_pc = $env:COMPUTERNAME; p_user = $env:USERNAME; p_discord = $discord } | ConvertTo-Json
     Invoke-RestMethod -Uri $api -Method Post -Headers @{ apikey = $apiKey; Authorization = "Bearer $apiKey" } `
         -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($body)) -TimeoutSec 20 -ErrorAction Stop
 }
